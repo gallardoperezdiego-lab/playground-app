@@ -1,0 +1,2146 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Viaje · Paris &amp; Milano · Mayo 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Viaje" />
+<meta name="theme-color" content="#F4A024" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%230a0f1e'/><text x='60' y='88' text-anchor='middle' font-size='72' fill='%23F4A024'>✈</text></svg>" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Viaje%22%2C%22short_name%22%3A%22Viaje%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0f1e%22%2C%22theme_color%22%3A%22%23F4A024%22%2C%22icons%22%3A%5B%5D%7D" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-900: #07172E;
+  --navy-800: #0B1E3D;
+  --navy-700: #112A55;
+  --navy-600: #1B3A6F;
+  --navy-500: #2E5089;
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.14);
+  --ink: #F5F1EA;
+  --ink-2: #C9D2E3;
+  --ink-3: #8896B0;
+  --ink-4: #5D6B85;
+  --amber: #F4A024;
+  --amber-soft: #FFD17A;
+  --amber-glow: rgba(244,160,36,0.18);
+  --green: #4FD18B;
+  --red: #FF6A6A;
+  --blue: #6FB0FF;
+  --bg: var(--navy-900);
+  --bg-elev: var(--navy-800);
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.16);
+  --glass-hi: rgba(255,255,255,0.35);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.10);
+  --card: rgba(255,255,255,0.05);
+  --card-2: rgba(255,255,255,0.08);
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Satoshi", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+[data-theme="light"] {
+  --navy-900: #FBF8F2; --navy-800: #FFFFFF; --navy-700: #F4EFE6;
+  --navy-600: #E8E0D2; --navy-500: #D5C8B0;
+  --line: rgba(11,30,61,0.10); --line-strong: rgba(11,30,61,0.18);
+  --ink: #0B1E3D; --ink-2: #2B3A55; --ink-3: #5D6B85; --ink-4: #8A93A6;
+  --bg: #FBF8F2; --bg-elev: rgba(255,255,255,0.55);
+  --glass: rgba(255,255,255,0.55); --glass-strong: rgba(255,255,255,0.72);
+  --glass-border: rgba(11,30,61,0.10); --glass-hi: rgba(255,255,255,0.95);
+  --glass-shadow: 0 8px 28px rgba(11,30,61,0.10), inset 0 1px 0 rgba(255,255,255,0.85);
+  --card: rgba(255,255,255,0.60); --card-2: rgba(255,255,255,0.78);
+  --shadow: 0 8px 24px rgba(11,30,61,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--sans);
+  background: #02050c;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+[data-theme="light"] body { background: #FBF8F2; }
+body::before, body::after {
+  content: ""; position: fixed; z-index: 0; border-radius: 50%;
+  pointer-events: none; filter: blur(80px); opacity: 0.45;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+[data-theme] body::before,
+[data-theme] body::after,
+body::before,
+body::after { display: none; }
+body::before {
+  width: 520px; height: 520px; top: -120px; left: -160px;
+  background: radial-gradient(circle, var(--amber) 0%, transparent 65%);
+}
+body::after {
+  width: 460px; height: 460px; bottom: -120px; right: -120px;
+  background: radial-gradient(circle, #6FB0FF 0%, transparent 65%);
+  animation-delay: -8s;
+}
+[data-theme="light"] body::before { opacity: 0.25; }
+[data-theme="light"] body::after { opacity: 0.18; }
+@keyframes drift {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(40px,30px) scale(1.08); }
+  100% { transform: translate(-30px,40px) scale(0.95); }
+}
+.liquid-glass-filter {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shader-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+.shader-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(244,160,36,0.12), transparent 28%),
+    linear-gradient(180deg, rgba(2,5,12,0.18), rgba(2,5,12,0.64) 72%, rgba(2,5,12,0.86));
+  pointer-events: none;
+}
+.shader-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.main {
+  z-index: 2;
+}
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+button:active, a:active { transform: scale(0.96); transition: transform 80ms ease; }
+
+/* ====== app shell ====== */
+.app { max-width: 100%; min-height: 100vh; position: relative; display: flex; flex-direction: column; z-index: 1; background: transparent; }
+@media (min-width: 1024px) { .app { max-width: 1280px; margin: 0 auto; flex-direction: row; } }
+
+/* ====== topbar ====== */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px 10px;
+  padding-top: calc(14px + env(safe-area-inset-top));
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045));
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: url("#viaje-liquid-glass") blur(28px) saturate(185%);
+  -webkit-backdrop-filter: url("#viaje-liquid-glass") blur(28px) saturate(185%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 12px 34px rgba(0,0,0,0.18);
+}
+[data-theme="light"] .topbar { background: rgba(251,248,242,0.7); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-family: var(--serif); font-size: 22px; letter-spacing: 0.2px; line-height: 1; }
+.brand-sub { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin-top: 2px; }
+.icon-btn {
+  width: 38px; height: 38px; min-height: 48px;
+  display: grid; place-items: center;
+  border-radius: 12px; color: var(--ink-2);
+  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05));
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: url("#viaje-liquid-glass") blur(22px) saturate(180%);
+  -webkit-backdrop-filter: url("#viaje-liquid-glass") blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,0.34),
+    inset -1px -1px 0 rgba(255,255,255,0.08),
+    0 8px 20px rgba(0,0,0,0.18);
+  transition: 0.18s;
+}
+.icon-btn:hover { background: var(--glass-strong); color: var(--ink); }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ====== main content ====== */
+.main { flex: 1; padding: 4px 0 140px; position: relative; overflow: hidden; }
+@media (min-width: 1024px) { .main { padding: 4px 24px 60px; } }
+.screen-wrap { overflow: hidden; }
+.screen { padding: 0 18px; animation: slideIn 280ms cubic-bezier(0.22,1,0.36,1) both; }
+.dir-right .screen { animation-name: slideInRight; }
+.dir-left .screen  { animation-name: slideInLeft; }
+@keyframes slideIn      { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes slideInRight { from { opacity:0; transform:translateX(60%); } to { opacity:1; transform:none; } }
+@keyframes slideInLeft  { from { opacity:0; transform:translateX(-60%); } to { opacity:1; transform:none; } }
+
+/* ====== screen header ====== */
+.screen-head { padding: 4px 0 18px; }
+.screen-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
+.screen-title { font-family: var(--serif); font-size: 38px; line-height: 1; margin: 6px 0 4px; letter-spacing: -0.01em; }
+.screen-sub { color: var(--ink-3); font-size: 14px; }
+
+/* ====== floating glass pill tab bar ====== */
+.tabbar {
+  position: fixed; left: 16px; right: 16px; bottom: 20px;
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 8px 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(255,255,255,0.17), rgba(255,255,255,0.055));
+  backdrop-filter: blur(34px) saturate(200%);
+  -webkit-backdrop-filter: blur(34px) saturate(200%);
+  backdrop-filter: url("#viaje-liquid-glass") blur(34px) saturate(200%);
+  -webkit-backdrop-filter: url("#viaje-liquid-glass") blur(34px) saturate(200%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 28px;
+  box-shadow:
+    0 18px 46px rgba(0,0,0,0.38),
+    inset 1px 1px 0 rgba(255,255,255,0.24),
+    inset -1px -1px 0 rgba(255,255,255,0.08);
+  z-index: 40;
+  max-width: 420px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+}
+.tabbar::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 50%);
+}
+.tab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 14px; min-height: 48px; min-width: 48px;
+  border-radius: 20px; color: var(--ink-3);
+  font-size: 10px; letter-spacing: 0.04em; font-weight: 500;
+  transition: color 0.18s, background 0.18s;
+  position: relative; z-index: 1; flex: 1; overflow: hidden;
+}
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 58%);
+  opacity: 0;
+  transition: opacity 0.18s;
+  pointer-events: none;
+}
+.tab:hover::before,
+.tab.active::before { opacity: 1; }
+.tab.active { color: var(--amber); background: var(--amber-glow); }
+.tab.active::after {
+  content: ""; position: absolute; top: 4px; left: 50%;
+  transform: translateX(-50%); width: 18px; height: 3px;
+  border-radius: 2px; background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+}
+@media (min-width: 1024px) {
+  .tabbar {
+    position: sticky; top: 12px; bottom: auto;
+    transform: none; left: 12px; right: auto; width: 220px;
+    flex-direction: column; justify-content: flex-start;
+    height: calc(100vh - 24px); border-radius: 28px;
+    padding: 22px 14px 26px; align-items: stretch; gap: 2px;
+    max-width: 220px;
+  }
+  .tab { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; font-size: 14px; }
+  .tab.active::after { display: none; }
+}
+
+/* ====== cards ====== */
+.card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(255,255,255,0.052) 42%, rgba(255,255,255,0.085));
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: url("#viaje-liquid-glass") blur(30px) saturate(190%);
+  -webkit-backdrop-filter: url("#viaje-liquid-glass") blur(30px) saturate(190%);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 18px 44px rgba(0,0,0,0.32),
+    inset 1px 1px 0 rgba(255,255,255,0.22),
+    inset -1px -1px 0 rgba(255,255,255,0.07);
+  overflow: hidden; position: relative;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 30%);
+  opacity: 0.6; mix-blend-mode: overlay; z-index: 0;
+}
+.card > * { position: relative; z-index: 1; }
+.card::after,
+.countdown::before,
+.tile::after,
+.wish-card::after,
+.note-card::after,
+.expense-bar::after,
+.doc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 2px 2px 1px rgba(255,255,255,0.16),
+    inset -2px -2px 1px rgba(255,255,255,0.045);
+}
+.card-pad { padding: 18px; }
+.card.hover-lift { transition: transform 0.18s, box-shadow 0.18s; }
+.card.hover-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+@keyframes cardMount { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+
+/* ====== badges ====== */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; letter-spacing: 0.04em; font-weight: 600; text-transform: uppercase;
+}
+.badge .dot { width: 6px; height: 6px; border-radius: 50%; }
+.badge.booked  { background: rgba(79,209,139,0.12); color: var(--green); }
+.badge.booked .dot  { background: var(--green); }
+.badge.pending { background: rgba(244,160,36,0.14); color: var(--amber); }
+.badge.pending .dot { background: var(--amber); animation: pulse 1.5s infinite; }
+.badge.upcoming { background: rgba(111,176,255,0.12); color: var(--blue); }
+.badge.upcoming .dot { background: var(--blue); }
+.badge.live { background: rgba(255,106,106,0.12); color: var(--red); }
+.badge.live .dot { background: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+
+/* ====== buttons ====== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 18px; min-height: 48px; border-radius: 14px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.01em; transition: 0.15s;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: linear-gradient(180deg, rgba(255,232,184,0.94), rgba(244,160,36,0.88));
+  color: #1A1306;
+  box-shadow:
+    0 10px 24px rgba(244,160,36,0.28),
+    inset 2px 2px 1px rgba(255,255,255,0.55),
+    inset -2px -2px 1px rgba(103,54,0,0.16);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(244,160,36,0.45), inset 0 1px 0 rgba(255,255,255,0.6); }
+.btn-ghost {
+  background: linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.045));
+  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: url("#viaje-liquid-glass") blur(24px) saturate(180%);
+  -webkit-backdrop-filter: url("#viaje-liquid-glass") blur(24px) saturate(180%);
+  color: var(--ink); border-color: var(--glass-border);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.20), 0 8px 20px rgba(0,0,0,0.14);
+}
+.btn-ghost:hover { background: var(--glass-strong); }
+.btn-add {
+  width: 100%; padding: 16px; min-height: 48px;
+  border: 1.5px dashed var(--glass-border); border-radius: var(--radius);
+  background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  color: var(--ink-3);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 14px; font-weight: 500; transition: 0.15s;
+}
+.btn-add:hover { color: var(--amber); border-color: var(--amber); background: var(--amber-glow); }
+
+/* ====== countdown ====== */
+.countdown {
+  position: relative; border-radius: var(--radius); padding: 24px 22px 22px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(244,160,36,0.28), transparent 60%),
+    radial-gradient(120% 80% at 0% 100%, rgba(111,176,255,0.18), transparent 60%),
+    var(--glass-strong);
+  backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: url("#viaje-liquid-glass") blur(30px) saturate(180%);
+  -webkit-backdrop-filter: url("#viaje-liquid-glass") blur(30px) saturate(180%);
+  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); overflow: hidden;
+}
+.countdown::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(180deg, var(--glass-hi), transparent 35%);
+  opacity: 0.5; mix-blend-mode: overlay;
+}
+.countdown > * { position: relative; z-index: 1; }
+.countdown-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
+.countdown-headline { font-family: var(--serif); font-size: 26px; line-height: 1.1; margin: 10px 0 18px; color: #fff; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.cd-cell {
+  background: rgba(255,255,255,0.10); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 12px 8px;
+  text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); overflow: hidden;
+}
+.cd-num { font-family: var(--serif); font-size: 32px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.cd-lbl { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 6px; }
+@keyframes flipIn { from { transform:rotateX(-80deg) translateY(-4px); opacity:0; } to { transform:none; opacity:1; } }
+.cd-flip { display:inline-block; animation: flipIn 0.22s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ====== flight route card ====== */
+.flight-card { padding: 18px; }
+.flight-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.airline { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.airline-logo {
+  width: 34px; height: 34px; border-radius: 9px; min-height: unset;
+  background: linear-gradient(135deg, #1F3D77, #0B1E3D);
+  display: grid; place-items: center;
+  color: var(--amber); font-weight: 800; font-size: 11px; border: 1px solid var(--line);
+}
+.airline-logo.easyjet-logo { background: #FF6600 !important; color: #fff !important; }
+.easyjet-card { border-top: 3px solid #FF6600 !important; }
+.route {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 12px; padding: 6px 4px 12px;
+}
+.iata { font-family: var(--serif); font-size: 42px; line-height: 1; letter-spacing: -0.02em; }
+.iata-city { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.iata-time { font-size: 13px; color: var(--ink-2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.route-line { position: relative; min-width: 70px; height: 28px; }
+.route-line svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.dashed-path {
+  stroke-dasharray: 4 5; stroke: var(--amber); fill: none; stroke-width: 1.5;
+  stroke-dashoffset: 200;
+  animation: drawRoute 1.2s ease-out forwards;
+}
+@keyframes drawRoute { to { stroke-dashoffset: 0; } }
+.route-line .dot { fill: var(--amber); }
+.flight-meta {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 10px;
+  padding-top: 14px; border-top: 1px dashed var(--line);
+}
+.meta-cell .lbl { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-4); }
+.meta-cell .val { font-size: 13px; margin-top: 4px; font-variant-numeric: tabular-nums; min-height: 20px; }
+.meta-cell .val.empty-field { color: var(--amber); font-size: 11px; opacity: 0.8; cursor: pointer; }
+.inline-input {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 1px solid var(--amber); color: var(--ink);
+  font-size: 13px; outline: none; padding: 2px 0; font-family: var(--sans);
+}
+.flight-foot {
+  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.ref-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px 6px 12px; border-radius: 999px;
+  background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
+}
+.ref-pill button { color: var(--amber); padding: 0; font-size: 11px; min-height: unset; }
+.ref-pill button:active { transform: scale(0.92); }
+.overdue-banner {
+  margin: 10px 18px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(255,106,106,0.12); color: var(--red);
+  font-size: 12px; font-weight: 600; border: 1px solid rgba(255,106,106,0.25);
+  display: flex; align-items: center; gap: 8px;
+}
+.flight-note {
+  margin: 0 18px 14px; padding: 10px 14px; border-radius: 12px;
+  background: var(--amber-glow); color: var(--amber);
+  font-size: 12px; border: 1px dashed rgba(244,160,36,0.4);
+}
+
+/* ====== hotel card ====== */
+.hotel-photo { height: 200px; width: 100%; object-fit: cover; display: block; background: #122a52; }
+.hotel-photo-wrap { position: relative; }
+.hotel-photo-wrap .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(7,23,46,0.75)); }
+.hotel-photo-wrap .city-stamp { position: absolute; top: 12px; left: 14px; font-family: var(--serif); font-size: 22px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+.hotel-photo-wrap .badge-pos { position: absolute; top: 12px; right: 12px; }
+.hotel-body { padding: 16px 18px 18px; }
+.hotel-name { font-family: var(--serif); font-size: 22px; line-height: 1.15; }
+.hotel-sub { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.hotel-stats { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.score-box {
+  background: #003580; color: #fff; border-radius: 8px 8px 8px 2px;
+  padding: 5px 9px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center;
+}
+.score-meta { font-size: 12px; color: var(--ink-3); }
+.score-meta strong { color: var(--ink); font-weight: 600; }
+.collect-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(111,176,255,0.12); color: var(--blue);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+  border: 1px solid rgba(111,176,255,0.2);
+}
+.hotel-dates {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+  margin-top: 14px; padding: 12px; border-radius: 12px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--line);
+}
+.hotel-dates .lbl { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+.hotel-dates .val { font-size: 14px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.hotel-dates .arrow { color: var(--amber); }
+.hotel-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+.hotel-row:first-of-type { padding-top: 14px; margin-top: 14px; }
+.hotel-row .k { color: var(--ink-3); }
+.hotel-row .v { color: var(--ink); font-weight: 500; }
+@keyframes pendingGlow {
+  0%,100% { box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(244,160,36,0.2), inset 0 1px 0 rgba(255,255,255,0.08); }
+  50% { box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 28px 4px rgba(244,160,36,0.28), inset 0 1px 0 rgba(255,255,255,0.08); }
+}
+.hotel-card.is-pending { border: 1.5px dashed var(--amber); animation: pendingGlow 2.5s ease-in-out infinite; }
+.pending-nudge {
+  margin-top: 14px; padding: 10px 12px;
+  background: var(--amber-glow); color: var(--amber);
+  border-radius: 10px; font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.price-row { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.price-original { text-decoration: line-through; color: var(--ink-4); font-size: 14px; }
+.price-new { font-family: var(--serif); font-size: 24px; color: var(--ink); }
+.price-note { font-size: 11px; color: var(--ink-3); }
+
+/* ====== hotel timeline strip ====== */
+.timeline-strip {
+  display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px;
+  scrollbar-width: none; margin-bottom: 8px;
+}
+.timeline-strip::-webkit-scrollbar { display: none; }
+.tl-card {
+  flex: 0 0 140px; border-radius: 16px; overflow: hidden; position: relative;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow); cursor: pointer;
+  transition: transform 0.18s;
+}
+.tl-card:active { transform: scale(0.96); }
+.tl-card.tl-pending { border: 1px dashed var(--amber); }
+.tl-card img { width: 100%; height: 90px; object-fit: cover; display: block; }
+.tl-body {
+  padding: 8px 10px 10px;
+  background: rgba(10,15,30,0.8);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.tl-city { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
+.tl-name { font-size: 12px; color: var(--ink); font-weight: 500; margin-top: 2px; line-height: 1.2; }
+.tl-date { font-size: 10px; color: var(--ink-3); margin-top: 3px; }
+
+/* ====== places ====== */
+.subtabs {
+  display: flex; gap: 4px; padding: 4px;
+  background: var(--glass); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi);
+  border-radius: 14px; margin-bottom: 18px;
+}
+.subtab { flex: 1; padding: 10px; min-height: 44px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--ink-3); transition: 0.15s; }
+.subtab.active { background: var(--glass-strong); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.18), inset 0 1px 0 var(--glass-hi); }
+.wish-card {
+  display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 12px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+  border-radius: var(--radius); margin-bottom: 12px;
+}
+.wish-thumb { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; display: block; background: var(--navy-700); }
+.wish-body { padding: 4px 0; min-width: 0; }
+.wish-name { font-family: var(--serif); font-size: 20px; line-height: 1.05; }
+.wish-city { font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+.wish-cat { font-size: 11px; color: var(--amber); margin-top: 4px; }
+.wish-photo-note {
+  margin-top: 8px; font-size: 12px; color: var(--ink-2);
+  background: rgba(244,160,36,0.06); border-left: 2px solid var(--amber);
+  padding: 6px 8px; border-radius: 4px; font-style: italic;
+}
+.masonry { column-count: 2; column-gap: 10px; }
+@media (min-width: 768px) { .masonry { column-count: 3; } }
+.mood {
+  break-inside: avoid; margin-bottom: 10px; border-radius: 16px; overflow: hidden;
+  position: relative; background: var(--card); border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.mood img { width: 100%; display: block; }
+.mood-cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 18px 10px 10px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7)); color: #fff;
+}
+.mood-cap .nm { font-family: var(--serif); font-size: 14px; }
+.mood-cap .dx { font-size: 10px; opacity: 0.85; margin-top: 2px; }
+.tag-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+.tag-row::-webkit-scrollbar { display: none; }
+.tag {
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--ink-2);
+  background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi); white-space: nowrap;
+  min-height: 36px; display: flex; align-items: center;
+}
+.tag.active { background: var(--amber); color: #1A1306; border-color: var(--amber); }
+
+/* ====== notes ====== */
+.note-card {
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi);
+  border-radius: 16px; padding: 14px;
+  display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: start;
+  margin-bottom: 10px;
+}
+.note-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--card-2); font-size: 16px; }
+.note-title { font-size: 14px; font-weight: 600; }
+.note-body { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.4; }
+.note-time { font-size: 10.5px; color: var(--ink-4); letter-spacing: 0.06em; text-align: right; }
+.expense-bar {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-radius: var(--radius); padding: 16px; border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow); margin-bottom: 16px;
+}
+.expense-cell .lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+.expense-cell .val { font-family: var(--serif); font-size: 26px; margin-top: 4px; }
+.fab {
+  position: fixed; right: 22px; bottom: 110px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--amber-soft), var(--amber)); color: #1A1306;
+  display: grid; place-items: center;
+  box-shadow: 0 12px 28px rgba(244,160,36,0.45), inset 0 1px 0 rgba(255,255,255,0.65);
+  z-index: 35; transition: 0.15s;
+}
+.fab:hover { transform: scale(1.06); }
+@media (min-width: 1024px) { .fab { bottom: 30px; right: 40px; } }
+
+/* ====== modal / sheet ====== */
+.scrim { position: fixed; inset: 0; background: rgba(7,23,46,0.6); backdrop-filter: blur(4px); z-index: 100; animation: fade 0.18s; }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(10,15,30,0.85);
+  backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top-left-radius: 28px; border-top-right-radius: 28px;
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.5), inset 0 1px 0 var(--glass-hi);
+  padding: 8px 18px calc(24px + env(safe-area-inset-bottom));
+  z-index: 101; max-height: 86vh; overflow-y: auto;
+  animation: slideUp 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp { from { transform:translateY(100%); } to { transform:none; } }
+.sheet-handle { width: 44px; height: 4px; background: var(--line-strong); border-radius: 4px; margin: 6px auto 14px; }
+.sheet h3 { font-family: var(--serif); font-size: 26px; margin: 0 0 14px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 6px; }
+.field input, .field textarea, .field select {
+  width: 100%; background: var(--glass); color: var(--ink);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi);
+  border-radius: 12px; padding: 12px 14px; font-size: 14px; outline: none; min-height: 48px;
+}
+.field input:focus, .field textarea:focus { border-color: var(--amber); }
+.field textarea { min-height: 88px; resize: vertical; }
+@media (min-width: 768px) {
+  .sheet { max-width: 480px; left: 50%; transform: translateX(-50%); border-radius: 24px; bottom: auto; top: 8vh; max-height: 84vh; }
+}
+
+/* ====== documents drawer ====== */
+.docs-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; width: 100%; max-width: 420px;
+  background: rgba(10,15,30,0.88); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-left: 1px solid var(--glass-border);
+  box-shadow: -20px 0 60px rgba(0,0,0,0.4), inset 1px 0 0 var(--glass-hi);
+  z-index: 101; padding: 16px 18px 30px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  overflow-y: auto; animation: slideRight 0.28s cubic-bezier(0.22,1,0.36,1);
+}
+@keyframes slideRight { from { transform:translateX(100%); } to { transform:none; } }
+.doc-card {
+  padding: 14px; border-radius: 16px;
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi); margin-bottom: 10px;
+}
+.doc-head { display: flex; align-items: center; justify-content: space-between; }
+.doc-name { font-family: var(--serif); font-size: 18px; }
+.doc-type { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+.doc-ref { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 6px; letter-spacing: 0.06em; }
+.qr-wrap { margin-top: 12px; padding: 10px; background: #fff; border-radius: 10px; display: inline-block; cursor: pointer; }
+.qr-fullscreen {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.92); backdrop-filter: blur(10px);
+  display: grid; place-items: center;
+  animation: fade 0.15s;
+}
+.qr-fullscreen-inner { padding: 28px; background: #fff; border-radius: 24px; display: grid; place-items: center; gap: 12px; }
+.qr-fullscreen-label { font-family: var(--mono); font-size: 16px; color: #111; letter-spacing: 0.1em; font-weight: 700; }
+
+/* ====== progress bar ====== */
+.progress { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.progress-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin: 0 12px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--amber-soft)); border-radius: 3px; transition: width 0.6s ease; }
+.progress-day { font-size: 12px; color: rgba(255,255,255,0.65); font-variant-numeric: tabular-nums; }
+
+/* ====== tiles ====== */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.tile {
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+  border-radius: 16px; padding: 14px; min-height: 96px;
+  position: relative; overflow: hidden; transition: transform 0.18s; cursor: pointer;
+}
+.tile:hover { transform: translateY(-2px); }
+.tile .ico { color: var(--amber); margin-bottom: 8px; }
+.tile .ttl { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); }
+.tile .val { font-family: var(--serif); font-size: 18px; margin-top: 6px; line-height: 1.15; }
+
+/* ====== misc ====== */
+.section-title {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3);
+  margin: 22px 0 12px; display: flex; align-items: center; gap: 10px;
+}
+.section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.trip-strip { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.trip-strip .city { color: var(--ink); font-weight: 600; }
+.trip-strip .sep { color: var(--ink-4); }
+.check-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 48px;
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi);
+  border-radius: 14px; margin-bottom: 8px; cursor: pointer; transition: 0.15s;
+}
+.check-item:hover { border-color: var(--line-strong); }
+.check-item.overdue { border-color: rgba(255,106,106,0.4); }
+.check-item.overdue .check-due { color: var(--red); font-weight: 700; }
+.check-item.urgent { border-color: rgba(244,160,36,0.4); }
+.check-item.urgent .check-due { color: var(--amber); font-weight: 700; }
+.checkbox { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--ink-4); display: grid; place-items: center; flex-shrink: 0; }
+.check-item.done .checkbox { background: var(--amber); border-color: var(--amber); color: #1A1306; }
+.check-item.done .check-txt { color: var(--ink-3); text-decoration: line-through; }
+.check-txt { flex: 1; font-size: 14px; }
+.check-due { font-size: 11px; color: var(--ink-4); letter-spacing: 0.06em; }
+.stars { display: inline-flex; gap: 2px; }
+.stars svg { width: 14px; height: 14px; }
+.empty { text-align: center; padding: 40px 20px; border-radius: var(--radius); border: 1.5px dashed var(--line); }
+.empty .ill { font-size: 36px; margin-bottom: 12px; opacity: 0.6; }
+.empty h4 { font-family: var(--serif); font-size: 22px; margin: 0 0 6px; }
+.empty p { color: var(--ink-3); font-size: 13px; margin: 0 0 16px; }
+@media (min-width: 1024px) {
+  .tiles { grid-template-columns: repeat(4,1fr); }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+
+<script>
+/* Trip data — updated from reservas, without screenshot assets */
+window.TRIP = {
+  name: "Paris · Zadar · Kraków · Milano",
+  subtitle: "14-24 mayo 2026",
+  startISO: "2026-05-15T05:00:00Z",
+  endISO: "2026-05-24T19:00:00Z",
+  budget: {
+    accommodationTotalGBP: 914.92,
+    accommodationBookedGBP: 914.92,
+    milanoPaidGBP: 169.51,
+    milanoPayAtPropertyGBP: 17.42,
+    milanoTotalGBP: 186.93,
+    notes: "Todas las noches confirmadas. Milano: £169.51 pagado + £17.42 en propiedad = £186.93. La noche del Thu 14 May en Paris queda fuera del cálculo Excel.",
+    exchangeRates: "10 May 2026: 1 EUR = £0.8646 · 1 PLN = £0.2043",
+  },
+  flights: [
+    {
+      id: "f1",
+      airline: "easyJet",
+      airlineCode: "EZY",
+      accentColor: "#FF6600",
+      number: "",
+      from: "BFS",
+      fromCity: "Belfast Intl",
+      to: "CDG",
+      toCity: "Paris Charles de Gaulle",
+      dateISO: "2026-05-15",
+      depart: "—",
+      arrive: "—",
+      terminal: "—",
+      gate: "—",
+      seat: "—",
+      luggage: "Check app",
+      checkinDeadline: "13 May 2026",
+      boarding: "—",
+      ref: "KCJC99W",
+      status: "Confirmed",
+      checkinOverdue: true,
+      note: "Vuelo Belfast → Paris. Hora exacta pendiente de revisar en easyJet.",
+    },
+    {
+      id: "f2",
+      airline: "Ryanair",
+      airlineCode: "FR",
+      number: "FR 8454",
+      from: "BVA",
+      fromCity: "Paris Beauvais",
+      to: "ZAD",
+      toCity: "Zadar",
+      dateISO: "2026-05-17",
+      depart: "16:10",
+      arrive: "18:05",
+      terminal: "—",
+      gate: "—",
+      seat: "—",
+      luggage: "Check Ryanair app",
+      checkinDeadline: "17 May · before airport",
+      boarding: "—",
+      ref: "Y82UFH",
+      status: "Confirmed",
+      itinerary: "73429044115234",
+      note: "Expedia itinerary 73429044115234 · operated by Lauda Europe.",
+    },
+    {
+      id: "f3",
+      airline: "Ryanair",
+      airlineCode: "FR",
+      number: "FR",
+      from: "ZAD",
+      fromCity: "Zadar",
+      to: "KRK",
+      toCity: "Kraków John Paul II - Balice",
+      dateISO: "2026-05-20",
+      depart: "23:25",
+      arrive: "00:55",
+      terminal: "—",
+      gate: "—",
+      seat: "—",
+      luggage: "Check Ryanair app",
+      checkinDeadline: "20 May · before airport",
+      boarding: "—",
+      ref: "C4NQ6K",
+      status: "Confirmed",
+      itinerary: "73429045824600",
+      note: "Llega Thu 21 May. Dejar traslado nocturno KRK → alojamiento preparado.",
+    },
+    {
+      id: "f4",
+      airline: "Ryanair",
+      airlineCode: "FR",
+      number: "FR",
+      from: "KRK",
+      fromCity: "Kraków John Paul II - Balice",
+      to: "BGY",
+      toCity: "Bergamo Orio al Serio",
+      dateISO: "2026-05-23",
+      depart: "10:20",
+      arrive: "12:05",
+      terminal: "—",
+      gate: "—",
+      seat: "—",
+      luggage: "Check Ryanair app",
+      checkinDeadline: "23 May · before airport",
+      boarding: "—",
+      ref: "A13SNJ",
+      status: "Confirmed",
+      itinerary: "73429047921060",
+      note: "Traslado recomendado BGY → Milano Porta Romana después de aterrizar.",
+    },
+  ],
+  hotels: [
+    {
+      id: "h1",
+      name: "ibis Paris Tour Eiffel Cambronne 15ème",
+      city: "Paris",
+      neighborhood: "15ème · Cambronne",
+      distance: "1.2 km from Eiffel Tower",
+      checkInISO: "2026-05-14T14:00",
+      checkOutISO: "2026-05-17T12:00",
+      nights: 3,
+      bookedBy: "Hotels.com",
+      status: "Booked",
+      score: "8.2",
+      reviews: "1,420",
+      scoreLabel: "Muy bueno",
+      price: "Excel: £341.67 para 15-16 May · Thu 14 fuera del cálculo",
+      address: "2 Rue Cambronne, 75015 Paris, France",
+      notes: "Itinerary 7207**********. City/local tax estimada £19.13 pay at property. Check-in 14:00 · check-out 12:00.",
+      seed: "paris-cambronne-eiffel",
+      photo: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80&auto=format&fit=crop",
+    },
+    {
+      id: "h2",
+      name: "Zaton Holiday Resort Apartments",
+      city: "Nin / Zaton",
+      neighborhood: "Zaton · Nin Riviera",
+      distance: "Beach resort near Zadar",
+      checkInISO: "2026-05-17T16:00",
+      checkOutISO: "2026-05-20T09:00",
+      nights: 3,
+      bookedBy: "Hotels.com",
+      status: "Booked",
+      score: "8.8",
+      reviews: "3,210",
+      scoreLabel: "Fabuloso",
+      price: "€172.95 · £149.56 total",
+      address: "Dražnikova 76t, 23232 Zaton, Croatia",
+      notes: "Itinerary 72074328830192. Fees £7.78 pay at property. Llevar toallas/playa y revisar traslado desde ZAD.",
+      seed: "zaton-nin-beach-croatia",
+      photo: "https://images.unsplash.com/photo-1555990793-da11153b2473?w=1200&q=80&auto=format&fit=crop",
+    },
+    {
+      id: "h3",
+      name: "Aparthotel Best Views Luxury",
+      city: "Kraków",
+      neighborhood: "Old Town / Wawel area",
+      distance: "600 m from Main Square",
+      checkInISO: "2026-05-20T14:00",
+      checkOutISO: "2026-05-23T12:00",
+      nights: 3,
+      bookedBy: "Hotels.com",
+      status: "Booked",
+      score: "9.1",
+      reviews: "812",
+      scoreLabel: "Superb",
+      price: "PLN 1,159.22 · £236.76 total",
+      address: "Kraków Old Town area",
+      notes: "Itinerary 7207**********. Pay at property. Llegada de madrugada Thu 21 May: confirmar self check-in/late arrival.",
+      seed: "krakow-old-town-wawel",
+      photo: "https://images.unsplash.com/photo-1519197924294-4ba991a11128?w=1200&q=80&auto=format&fit=crop",
+    },
+    {
+      id: "h4",
+      name: "UNA Hotels Mediterraneo Milano",
+      city: "Milano",
+      neighborhood: "Porta Romana",
+      distance: "0.51 mi from Guastalla",
+      checkInISO: "2026-05-23T14:00",
+      checkOutISO: "2026-05-24T12:00",
+      nights: 1,
+      bookedBy: "Hotels.com",
+      status: "Booked",
+      score: "8.6",
+      reviews: "605",
+      scoreLabel: "Excellent",
+      price: "£169.51 pagado · £17.42 en propiedad · total £186.93",
+      priceNote: "Classic Double Room · ahorro £54.83 (26%)",
+      address: "Via Ludovico Muratori 14, Milan, MI, 20135 Italy",
+      notes: "Itinerary 72074404084542. Pagado £169.51 con MasterCard 7221. City/local tax £17.42 pay at property. Booked for: Diego Gallardo. Check-in 14:00 · check-out 12:00.",
+      collectNights: true,
+      seed: "milano-porta-romana",
+      photo: "https://images.unsplash.com/photo-1610016302534-6f67f1c968d8?w=1200&q=80&auto=format&fit=crop",
+    },
+  ],
+  wishlist: [
+    {
+      id: "w1",
+      name: "Trocadéro + Eiffel sparkle",
+      city: "Paris",
+      category: "Photo spot",
+      photo: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format&fit=crop",
+      seed: "paris-trocadero",
+      idea: "Trocadéro al atardecer y luego ver el brillo de la Torre Eiffel. Ideal primera noche.",
+      address: "Place du Trocadéro, 75016 Paris",
+      hours: "Siempre abierto",
+      price: "Gratis",
+      visited: false,
+      rating: 0,
+      tags: ["sunset", "architecture", "couple"],
+    },
+    {
+      id: "w2",
+      name: "Le Marais + L'As du Fallafel",
+      city: "Paris",
+      category: "Food / barrio",
+      photo: "https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?w=800&q=80&auto=format&fit=crop",
+      seed: "paris-marais-falafel",
+      idea: "Paseo por Rue des Rosiers, falafel y cafés. Buen plan sin reservar.",
+      address: "34 Rue des Rosiers, 75004 Paris",
+      hours: "Lunch / tarde",
+      price: "€",
+      visited: false,
+      rating: 0,
+      tags: ["food", "urban", "architecture"],
+    },
+    {
+      id: "w3",
+      name: "Montmartre + Mur des Je t'aime",
+      city: "Paris",
+      category: "Viewpoint",
+      photo: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80&auto=format&fit=crop",
+      seed: "paris-montmartre",
+      idea: "Subir a Sacré-Cœur, callecitas de Montmartre y foto en el muro del amor.",
+      address: "Square Jehan Rictus, Paris 18",
+      hours: "Mañana / sunset",
+      price: "Gratis",
+      visited: false,
+      rating: 0,
+      tags: ["sunset", "couple", "landscape"],
+    },
+    {
+      id: "w4",
+      name: "Sea Organ + Sun Salutation",
+      city: "Zadar",
+      category: "Sunset",
+      photo: "https://images.unsplash.com/photo-1555990793-da11153b2473?w=800&q=80&auto=format&fit=crop",
+      seed: "zadar-sea-organ",
+      idea: "Atardecer en el paseo marítimo: órgano marino, instalación solar y helado después.",
+      address: "Obala kralja Petra Krešimira IV, Zadar",
+      hours: "Sunset",
+      price: "Gratis",
+      visited: false,
+      rating: 0,
+      tags: ["sunset", "landscape", "urban"],
+    },
+    {
+      id: "w5",
+      name: "Queen's Beach",
+      city: "Nin",
+      category: "Beach",
+      photo: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop",
+      seed: "nin-queens-beach",
+      idea: "Playa larga de arena, vistas a Velebit y baño tranquilo cerca de Zaton.",
+      address: "Kraljičina plaža, Nin",
+      hours: "Día completo",
+      price: "Gratis / parking",
+      visited: false,
+      rating: 0,
+      tags: ["landscape", "couple", "sunset"],
+    },
+    {
+      id: "w6",
+      name: "Zadar konoba dinner",
+      city: "Zadar",
+      category: "Food",
+      photo: "https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800&q=80&auto=format&fit=crop",
+      seed: "zadar-konoba-dinner",
+      idea: "Cena dálmata: pescado, marisco, pasta negra o peka. Mirar 5 Bunara / Malo Misto / Proto Food&More.",
+      address: "Zadar Old Town",
+      hours: "Dinner",
+      price: "€€",
+      visited: false,
+      rating: 0,
+      tags: ["food", "urban"],
+    },
+    {
+      id: "w7",
+      name: "Wawel + Old Town walk",
+      city: "Kraków",
+      category: "History",
+      photo: "https://images.unsplash.com/photo-1519197924294-4ba991a11128?w=800&q=80&auto=format&fit=crop",
+      seed: "krakow-wawel-old-town",
+      idea: "Ruta suave: Wawel, Planty, Rynek Główny y café cerca del casco antiguo.",
+      address: "Wawel 5, Kraków",
+      hours: "Mañana",
+      price: "Gratis / tickets museo",
+      visited: false,
+      rating: 0,
+      tags: ["architecture", "urban", "landscape"],
+    },
+    {
+      id: "w8",
+      name: "Kazimierz + zapiekanka",
+      city: "Kraków",
+      category: "Food / barrio",
+      photo: "https://images.unsplash.com/photo-1560807707-8cc77767d783?w=800&q=80&auto=format&fit=crop",
+      seed: "krakow-kazimierz-food",
+      idea: "Barrio judío, bares y zapiekanka en Okrąglak. Bueno para noche relajada.",
+      address: "Plac Nowy, Kraków",
+      hours: "Tarde / noche",
+      price: "zł",
+      visited: false,
+      rating: 0,
+      tags: ["food", "urban"],
+    },
+    {
+      id: "w9",
+      name: "Pod Wawelem",
+      city: "Kraków",
+      category: "Food",
+      photo: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80&auto=format&fit=crop",
+      seed: "pod-wawelem-krakow",
+      idea: "Comida polaca junto a Wawel: pierogi, schnitzel, sopas y cerveza.",
+      address: "Świętej Gertrudy 26-29, Kraków",
+      hours: "Lunch / dinner",
+      price: "złzł",
+      visited: false,
+      rating: 0,
+      tags: ["food", "urban"],
+    },
+    {
+      id: "w10",
+      name: "Bergamo Città Alta",
+      city: "Bergamo",
+      category: "Old town",
+      photo: "https://images.unsplash.com/photo-1562168433-4c85400f39fb?w=800&q=80&auto=format&fit=crop",
+      seed: "bergamo-citta-alta",
+      idea: "Funicular, Porta San Giacomo, Piazza Vecchia y paseo por las murallas venecianas.",
+      address: "Città Alta, Bergamo",
+      hours: "Afternoon",
+      price: "€",
+      visited: false,
+      rating: 0,
+      tags: ["architecture", "landscape", "urban"],
+    },
+    {
+      id: "w11",
+      name: "Il Circolino di Città Alta",
+      city: "Bergamo",
+      category: "Food",
+      photo: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=80&auto=format&fit=crop",
+      seed: "bergamo-circolino-food",
+      idea: "Polenta taragna / cocina bergamasca en Città Alta antes de ir a Milano.",
+      address: "Vicolo Sant'Agata, Bergamo",
+      hours: "Lunch",
+      price: "€€",
+      visited: false,
+      rating: 0,
+      tags: ["food", "architecture"],
+    },
+    {
+      id: "w12",
+      name: "Duomo + Galleria",
+      city: "Milano",
+      category: "Architecture",
+      photo: "https://images.unsplash.com/photo-1610016302534-6f67f1c968d8?w=800&q=80&auto=format&fit=crop",
+      seed: "milano-duomo-galleria",
+      idea: "Llegada a Milano: Duomo, Galleria Vittorio Emanuele II y aperitivo después.",
+      address: "Piazza del Duomo, Milano",
+      hours: "Tarde",
+      price: "Gratis / rooftop €€",
+      visited: false,
+      rating: 0,
+      tags: ["architecture", "urban", "couple"],
+    },
+    {
+      id: "w13",
+      name: "Navigli aperitivo",
+      city: "Milano",
+      category: "Food / drinks",
+      photo: "https://images.unsplash.com/photo-1599930113854-d6d7fd521f10?w=800&q=80&auto=format&fit=crop",
+      seed: "milano-navigli-aperitivo",
+      idea: "Spritz/Negroni y picoteo junto al canal. Buen cierre del viaje.",
+      address: "Naviglio Grande, Milano",
+      hours: "18:00-21:00",
+      price: "€€",
+      visited: false,
+      rating: 0,
+      tags: ["food", "sunset", "urban"],
+    },
+  ],
+  notes: [
+    {
+      id: "n1",
+      kind: "expense",
+      title: "Alojamientos · total Excel",
+      body: "8 noches 15-23 May calculadas en el Excel. Incluye taxes/fees pay at property. Thu 14 May Paris excluida.",
+      amount: 912.99,
+      currency: "GBP",
+      ts: "2026-05-14T03:12",
+    },
+    {
+      id: "n2",
+      kind: "expense",
+      title: "Paris · ibis Cambronne",
+      body: "Propiedad 1: €395.17 / £341.67 para 15-16 May. City/local tax £19.13 pay at property.",
+      amount: 341.67,
+      currency: "GBP",
+      ts: "2026-05-14T03:13",
+    },
+    {
+      id: "n3",
+      kind: "expense",
+      title: "Nin/Zaton · Resort Apartments",
+      body: "Propiedad 2: €172.95 / £149.56. Fees £7.78 pay at property.",
+      amount: 149.56,
+      currency: "GBP",
+      ts: "2026-05-14T03:14",
+    },
+    {
+      id: "n4",
+      kind: "expense",
+      title: "Kraków · Aparthotel Best Views",
+      body: "Propiedad 3: PLN 1,159.22 / £236.76. Pay at property.",
+      amount: 236.76,
+      currency: "GBP",
+      ts: "2026-05-14T03:15",
+    },
+    {
+      id: "n5",
+      kind: "pending",
+      title: "Milano · confirmar UNA Hotels",
+      body: "Listing guardado: £198 includes taxes & fees. Excel tenía estimado £185 non-refundable.",
+      ts: "2026-05-14T03:16",
+      due: "2026-05-20",
+    },
+    {
+      id: "n6",
+      kind: "reminder",
+      title: "Traslado Paris → Beauvais",
+      body: "Vuelo a Zadar sale desde BVA 16:10. Salir con margen grande desde Paris.",
+      ts: "2026-05-14T03:17",
+      due: "2026-05-17",
+    },
+    {
+      id: "n7",
+      kind: "reminder",
+      title: "Late arrival Kraków",
+      body: "Vuelo ZAD → KRK llega 00:55 Thu 21 May. Confirmar self check-in y traslado nocturno.",
+      ts: "2026-05-14T03:18",
+      due: "2026-05-20",
+    },
+  ],
+  tasks: [
+    { id: "t1", text: "Revisar hora exacta easyJet BFS → CDG", due: "Antes 15 May", urgent: true, done: false },
+    { id: "t2", text: "Check-in Ryanair Paris BVA → Zadar", due: "17 May", done: false },
+    { id: "t3", text: "Organizar traslado Paris → Beauvais (BVA)", due: "17 May", urgent: true, done: false },
+    { id: "t4", text: "Confirmar llegada/traslado Zadar → Zaton", due: "17 May", done: false },
+    { id: "t5", text: "Check-in Ryanair Zadar → Kraków", due: "20 May", done: false },
+    { id: "t6", text: "Confirmar late check-in Kraków", due: "20 May", urgent: true, done: false },
+    { id: "t7", text: "Check-in Ryanair Kraków → Bergamo", due: "23 May", done: false },
+    { id: "t8", text: "Reservar/confirmar UNA Hotels Mediterraneo Milano", due: "20 May", urgent: true, done: false },
+    { id: "t9", text: "Guardar offline reservas y mapas", due: "14 May", done: false },
+  ],
+  documents: [
+    { id: "d1", name: "easyJet BFS → CDG", type: "Flight", ref: "KCJC99W", expiry: "2026-05-15" },
+    { id: "d2", name: "Ryanair BVA → ZAD", type: "Flight", ref: "Y82UFH", expiry: "2026-05-17" },
+    { id: "d3", name: "Expedia itinerary BVA → ZAD", type: "Itinerary", ref: "73429044115234", expiry: "2026-05-17" },
+    { id: "d4", name: "Ryanair ZAD → KRK", type: "Flight", ref: "C4NQ6K", expiry: "2026-05-20" },
+    { id: "d5", name: "Expedia itinerary ZAD → KRK", type: "Itinerary", ref: "73429045824600", expiry: "2026-05-20" },
+    { id: "d6", name: "Ryanair KRK → BGY", type: "Flight", ref: "A13SNJ", expiry: "2026-05-23" },
+    { id: "d7", name: "Expedia itinerary KRK → BGY", type: "Itinerary", ref: "73429047921060", expiry: "2026-05-23" },
+    { id: "d8", name: "Hotels.com Zaton", type: "Hotel", ref: "72074328830192", expiry: "2026-05-20" },
+    { id: "d9", name: "Budget alojamiento", type: "Budget", ref: "£912.99", expiry: "2026-05-23" },
+  ],
+};
+</script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+function ShaderAnimation({ className = "" }) {
+  const containerRef = useRef(null);
+  const sceneRef = useRef(null);
+
+  useEffect(() => {
+    const THREE = window.THREE;
+    const container = containerRef.current;
+    if (!THREE || !container) return;
+
+    const vertexShader = `
+      void main() {
+        gl_Position = vec4(position, 1.0);
+      }
+    `;
+
+    const fragmentShader = `
+      #define TWO_PI 6.2831853072
+      #define PI 3.14159265359
+
+      precision highp float;
+      uniform vec2 resolution;
+      uniform float time;
+
+      void main(void) {
+        vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+        float t = time * 0.05;
+        float lineWidth = 0.002;
+
+        vec3 color = vec3(0.0);
+        for(int j = 0; j < 3; j++){
+          for(int i = 0; i < 5; i++){
+            color[j] += lineWidth * float(i * i) / abs(fract(t - 0.01 * float(j) + float(i) * 0.01) * 5.0 - length(uv) + mod(uv.x + uv.y, 0.2));
+          }
+        }
+
+        color = pow(color, vec3(0.88));
+        color *= vec3(0.85, 0.92, 1.18);
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    const camera = new THREE.Camera();
+    camera.position.z = 1;
+    const scene = new THREE.Scene();
+    const geometry = new THREE.PlaneGeometry(2, 2);
+    const uniforms = {
+      time: { value: 1.0 },
+      resolution: { value: new THREE.Vector2() },
+    };
+    const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });
+    scene.add(new THREE.Mesh(geometry, material));
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.domElement.className = "shader-canvas";
+    container.appendChild(renderer.domElement);
+
+    const resize = () => {
+      const width = Math.max(1, container.clientWidth);
+      const height = Math.max(1, container.clientHeight);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+      renderer.setPixelRatio(pixelRatio);
+      renderer.setSize(width, height, false);
+      uniforms.resolution.value.set(width * pixelRatio, height * pixelRatio);
+    };
+
+    const observer = "ResizeObserver" in window ? new ResizeObserver(resize) : null;
+    if (observer) observer.observe(container);
+    window.addEventListener("resize", resize, false);
+    resize();
+
+    sceneRef.current = { renderer, animationId: 0 };
+    const render = () => renderer.render(scene, camera);
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animate = () => {
+      uniforms.time.value += 0.05;
+      render();
+      sceneRef.current.animationId = requestAnimationFrame(animate);
+    };
+    reducedMotion ? render() : animate();
+
+    return () => {
+      window.removeEventListener("resize", resize, false);
+      if (observer) observer.disconnect();
+      if (sceneRef.current) cancelAnimationFrame(sceneRef.current.animationId);
+      if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+      renderer.dispose();
+      geometry.dispose();
+      material.dispose();
+      sceneRef.current = null;
+    };
+  }, []);
+
+  return <div ref={containerRef} className={"shader-bg " + className} aria-hidden="true" />;
+}
+
+function LiquidGlassFilter() {
+  return (
+    <svg className="liquid-glass-filter" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="viaje-liquid-glass" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="21" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="42" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+          <feGaussianBlur in="displaced" stdDeviation="0.35" result="softened" />
+          <feSpecularLighting in="softNoise" surfaceScale="3" specularConstant="0.7" specularExponent="38" lightingColor="white" result="specular">
+            <fePointLight x="-180" y="-120" z="260" />
+          </feSpecularLighting>
+          <feComposite in="specular" in2="softened" operator="arithmetic" k1="0" k2="0.45" k3="0.35" k4="0" result="lit" />
+          <feComposite in="softened" in2="lit" operator="over" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}
+
+/* ============================================================ ICONS */
+const Icon = ({ name, size=20, stroke=2 }) => {
+  const p = { width:size, height:size, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:stroke, strokeLinecap:"round", strokeLinejoin:"round" };
+  const paths = {
+    home:      (<><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></>),
+    plane:     (<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1L15 22v-1.5L13 19v-5.5L21 16z"/>),
+    hotel:     (<><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/><path d="M3 13h18"/></>),
+    map:       (<><path d="M9 3l-6 3v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15"/><path d="M15 6v15"/></>),
+    note:      (<><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 13h8"/><path d="M8 17h6"/></>),
+    sun:       (<><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></>),
+    moon:      (<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>),
+    paperclip: (<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 1 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>),
+    copy:      (<><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></>),
+    plus:      (<><path d="M12 5v14M5 12h14"/></>),
+    pin:       (<><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></>),
+    clock:     (<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>),
+    star:      (<path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6L12 16.5 7 19l1-5.6-4-4 5.4-.8z"/>),
+    x:         (<path d="M6 6l12 12M18 6L6 18"/>),
+    check:     (<path d="M5 13l4 4 10-10"/>),
+    edit:      (<><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></>),
+    cloud:     (<path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11.7 2A4.5 4.5 0 0 1 18 18z"/>),
+    coins:     (<><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></>),
+    list:      (<><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></>),
+    arrowR:    (<path d="M5 12h14M13 5l7 7-7 7"/>),
+    heart:     (<path d="M20.8 5.6a5.5 5.5 0 0 0-9-1.6 5.5 5.5 0 1 0-7.8 7.8L12 20l8-8a5.5 5.5 0 0 0 .8-6.4z"/>),
+    image:     (<><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></>),
+    info:      (<><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></>),
+    filter:    (<path d="M4 4h16l-6 8v6l-4 2v-8z"/>),
+    grid:      (<><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></>),
+  };
+  return <svg {...p}>{paths[name]||null}</svg>;
+};
+
+const BrandMark = ({ size=28 }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="15" stroke="currentColor" strokeOpacity="0.2"/>
+    <path d="M5 22 L22 8" stroke="#F4A024" strokeWidth="1.2" strokeDasharray="2 3"/>
+    <circle cx="5" cy="22" r="2" fill="#F4A024"/>
+    <path d="M27 11 L21 13.5 L19 9.5 L17.5 12 L21 13.5 L19.5 17 L21 16 L23 17 L22 14 L27 11Z" fill="currentColor"/>
+  </svg>
+);
+
+const StatusBadge = ({ status }) => {
+  const map = { Confirmed:"booked", Booked:"booked", Pending:"pending", Upcoming:"upcoming", "Check-in Open":"live" };
+  return <span className={"badge " + (map[status]||"upcoming")}><span className="dot"></span>{status}</span>;
+};
+
+const Stars = ({ value=0, onChange }) => (
+  <span className="stars">
+    {[1,2,3,4,5].map(n => (
+      <svg key={n} viewBox="0 0 24 24" fill={n<=value?"#F4A024":"none"} stroke="#F4A024" strokeWidth="1.5"
+        onClick={onChange?()=>onChange(n):undefined} style={{cursor:onChange?"pointer":"default"}}>
+        <path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6L12 16.5 7 19l1-5.6-4-4 5.4-.8z"/>
+      </svg>
+    ))}
+  </span>
+);
+
+const FlightRoute = () => (
+  <div className="route-line">
+    <svg viewBox="0 0 200 28" preserveAspectRatio="none">
+      <circle className="dot" cx="6" cy="14" r="4"/>
+      <path className="dashed-path" d="M 12 14 L 188 14"/>
+      <circle className="dot" cx="194" cy="14" r="4"/>
+      <g transform="translate(100,14)">
+        <path d="M-8 0 L8-3 L8 3Z" fill="#F4A024"/>
+      </g>
+    </svg>
+  </div>
+);
+
+const Sheet = ({ title, onClose, children }) => (
+  <>
+    <div className="scrim" onClick={onClose}></div>
+    <div className="sheet" role="dialog">
+      <div className="sheet-handle"></div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
+        <h3 style={{margin:0}}>{title}</h3>
+        <button className="icon-btn" onClick={onClose}><Icon name="x" size={18}/></button>
+      </div>
+      <div style={{marginTop:14}}>{children}</div>
+    </div>
+  </>
+);
+
+function fmtDate(iso) {
+  if(!iso) return "—";
+  return new Date(iso).toLocaleDateString("es-ES",{weekday:"short",day:"2-digit",month:"short"});
+}
+function fmtTime(iso) {
+  if(!iso) return "";
+  return new Date(iso).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+}
+function fmtDateTime(iso) { return iso ? fmtDate(iso)+" · "+fmtTime(iso) : "—"; }
+
+function makeToast(msg) {
+  const el = document.createElement("div");
+  el.style.cssText = "position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:rgba(10,15,30,0.9);color:#F5F1EA;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);font-size:13px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.4);opacity:0;transition:opacity .2s,transform .2s;font-family:inherit;backdrop-filter:blur(20px);";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>{ el.style.opacity=1; el.style.transform="translateX(-50%) translateY(-4px)"; });
+  setTimeout(()=>{ el.style.opacity=0; setTimeout(()=>el.remove(),250); },1700);
+}
+
+/* ============================================================ INLINE EDITABLE */
+function EditableVal({ value, placeholder, onChange }) {
+  const [editing, setEditing] = useState(false);
+  const [v, setV] = useState(value||"");
+  if(editing) return (
+    <input className="inline-input" value={v}
+      onChange={e=>setV(e.target.value)}
+      onBlur={()=>{ onChange(v); setEditing(false); }}
+      onKeyDown={e=>{ if(e.key==="Enter"){ onChange(v); setEditing(false); } }}
+      autoFocus/>
+  );
+  return (
+    <div className={"val"+(v?"":" empty-field")} onClick={()=>setEditing(true)}>
+      {v||<span>+ fill</span>}
+    </div>
+  );
+}
+
+/* ============================================================ HOME */
+function HomeScreen({ trip, goTab }) {
+  const [now, setNow] = useState(new Date());
+  useEffect(()=>{ const id=setInterval(()=>setNow(new Date()),1000); return()=>clearInterval(id); },[]);
+
+  const target = new Date(trip.startISO);
+  const diff = Math.max(0, target - now);
+  const days  = Math.floor(diff/86400000);
+  const hours = Math.floor((diff%86400000)/3600000);
+  const mins  = Math.floor((diff%3600000)/60000);
+  const secs  = Math.floor((diff%60000)/1000);
+
+  const start = new Date(trip.startISO);
+  const end   = new Date(trip.endISO);
+  const totalDays = Math.ceil((end-start)/86400000);
+  const daysIn    = Math.max(0,Math.min(totalDays,Math.ceil((now-start)/86400000)));
+  const pct = Math.max(0,Math.min(100,(daysIn/totalDays)*100));
+
+  const nextFlight = trip.flights[0];
+  const pendingTasks = trip.tasks.filter(t=>!t.done).length;
+
+  return (
+    <div className="screen">
+      <div className="screen-head">
+        <div className="screen-eyebrow">{trip.subtitle}</div>
+        <div className="screen-title">{trip.name}</div>
+        <div className="trip-strip">
+          <span className="city">Belfast</span><span className="sep">›</span>
+          <span className="city">Paris</span><span className="sep">›</span>
+          <span>Zadar</span><span className="sep">›</span>
+          <span>Split</span><span className="sep">›</span>
+          <span className="city">Milano</span>
+        </div>
+      </div>
+
+      <div className="countdown">
+        <div className="countdown-eyebrow">Tu vuelo sale en</div>
+        <div className="countdown-headline">{diff<=0?"¡Buen viaje! ✈":""+days+" "+(days===1?"día":"días")+" hasta despegar"}</div>
+        <div className="countdown-grid">
+          {[["DÍAS",days,"d"],["HORAS",hours,"h"],["MIN",mins,"m"],["SEG",secs,"s"]].map(([l,v,k])=>(
+            <div className="cd-cell" key={l}>
+              <div className="cd-num"><span key={v+k} className="cd-flip">{String(v).padStart(2,"0")}</span></div>
+              <div className="cd-lbl">{l}</div>
+            </div>
+          ))}
+        </div>
+        <div className="progress">
+          <span className="progress-day">Día {daysIn||0}</span>
+          <div className="progress-bar"><div className="progress-fill" style={{width:pct+"%"}}></div></div>
+          <span className="progress-day">de {totalDays}</span>
+        </div>
+      </div>
+
+      <div className="section-title">Next flight</div>
+      <div className="card hover-lift" onClick={()=>goTab("flights")} style={{cursor:"pointer"}}>
+        <div className={"flight-card"+(nextFlight.accentColor?" easyjet-card":"")}>
+          <div className="flight-head">
+            <div className="airline">
+              <div className={"airline-logo"+(nextFlight.accentColor?" easyjet-logo":"")}>{nextFlight.airlineCode}</div>
+              <div>
+                <div style={{color:"var(--ink)",fontWeight:600,fontSize:13}}>{nextFlight.airline}</div>
+                <div>{fmtDate(nextFlight.dateISO)}</div>
+              </div>
+            </div>
+            <StatusBadge status={nextFlight.status}/>
+          </div>
+          <div className="route">
+            <div><div className="iata">{nextFlight.from}</div><div className="iata-city">{nextFlight.fromCity}</div></div>
+            <FlightRoute/>
+            <div style={{textAlign:"right"}}><div className="iata">{nextFlight.to}</div><div className="iata-city">{nextFlight.toCity}</div></div>
+          </div>
+        </div>
+      </div>
+
+      {nextFlight.checkinOverdue && (
+        <div className="overdue-banner">⚠️ Check-in cerrado — deadline {nextFlight.checkinDeadline}</div>
+      )}
+
+      <div className="section-title">Quick view</div>
+      <div className="tiles">
+        <div className="tile" onClick={()=>goTab("hotels")}>
+          <div className="ico"><Icon name="hotel"/></div>
+          <div className="ttl">Next stay</div>
+          <div className="val">{trip.hotels[0].name.split(" ").slice(0,3).join(" ")}</div>
+          <div style={{fontSize:11,color:"var(--ink-3)",marginTop:4}}>{fmtDate(trip.hotels[0].checkInISO)}</div>
+        </div>
+        <div className="tile">
+          <div className="ico"><Icon name="cloud"/></div>
+          <div className="ttl">Weather · Paris</div>
+          <div className="val">18° / 22°</div>
+          <div style={{fontSize:11,color:"var(--ink-3)",marginTop:4}}>Lluvia ligera · Jue</div>
+        </div>
+        <div className="tile" onClick={()=>goTab("notes")}>
+          <div className="ico"><Icon name="list"/></div>
+          <div className="ttl">Tareas pendientes</div>
+          <div className="val">{pendingTasks} pendientes</div>
+          <div style={{fontSize:11,color:"var(--amber)",marginTop:4}}>Confirmar Milano hotel</div>
+        </div>
+        <div className="tile" onClick={()=>goTab("places")}>
+          <div className="ico"><Icon name="pin"/></div>
+          <div className="ttl">Wishlist</div>
+          <div className="val">{trip.wishlist.length} spots</div>
+          <div style={{fontSize:11,color:"var(--ink-3)",marginTop:4}}>Paris · Milano</div>
+        </div>
+      </div>
+
+      <div className="section-title">Hotel timeline</div>
+      <div className="timeline-strip">
+        {trip.hotels.map(h=>(
+          <div key={h.id} className={"tl-card"+(h.status==="Pending"?" tl-pending":"")}>
+            <img src={h.photo} alt={h.city} loading="lazy"/>
+            <div className="tl-body">
+              <div className="tl-city">{h.city}</div>
+              <div className="tl-name">{h.name.split(" ").slice(0,3).join(" ")}</div>
+              <div className="tl-date">{fmtDate(h.checkInISO)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="section-title">Agenda del día</div>
+      <div className="card card-pad" style={{display:"grid",gap:14,marginBottom:14}}>
+        <AgendaRow time="06:00" title="Salida Belfast → Paris" sub="Belfast Intl · easyJet KCJC99W" tone="amber"/>
+        <AgendaRow time="08:30" title="Llegada CDG estimada" sub="Paris Charles de Gaulle" tone="ink"/>
+        <AgendaRow time="14:00" title="Check-in ibis Tour Eiffel" sub="15ème · Rue du Théâtre" tone="ink"/>
+      </div>
+    </div>
+  );
+}
+
+function AgendaRow({ time, title, sub, tone }) {
+  return (
+    <div style={{display:"grid",gridTemplateColumns:"54px 1fr",gap:14,alignItems:"start"}}>
+      <div style={{fontFamily:"var(--mono)",fontSize:12,color:tone==="amber"?"var(--amber)":"var(--ink-3)",letterSpacing:"0.04em",paddingTop:2}}>{time}</div>
+      <div>
+        <div style={{fontSize:14,fontWeight:600}}>{title}</div>
+        <div style={{fontSize:12,color:"var(--ink-3)",marginTop:2}}>{sub}</div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ FLIGHTS */
+function FlightsScreen({ trip, onAdd, copyRef, onUpdateFlight }) {
+  return (
+    <div className="screen">
+      <div className="screen-head">
+        <div className="screen-eyebrow">{trip.flights.length} vuelos</div>
+        <div className="screen-title">Flights</div>
+        <div className="screen-sub">Toca el código de reserva para copiar.</div>
+      </div>
+      <div style={{display:"grid",gap:14}}>
+        {trip.flights.map(f=>(
+          <FlightCard key={f.id} f={f} copyRef={copyRef} onUpdate={fields=>onUpdateFlight(f.id,fields)}/>
+        ))}
+        <button className="btn-add" onClick={onAdd}><Icon name="plus" size={18}/> Añadir vuelo</button>
+      </div>
+    </div>
+  );
+}
+
+function FlightCard({ f, copyRef, onUpdate }) {
+  const [fields, setFields] = useState({
+    depart:f.depart||"", arrive:f.arrive||"", terminal:f.terminal||"",
+    gate:f.gate||"", seat:f.seat||"", luggage:f.luggage||"",
+  });
+  const upd = (k,v) => { const next={...fields,[k]:v}; setFields(next); onUpdate(next); };
+  const pending = f.status==="Pending";
+  const isEJ = !!f.accentColor;
+
+  return (
+    <div className={"card"+(isEJ?" easyjet-card":"")} style={pending?{borderStyle:"dashed",borderColor:"var(--amber)"}:{}}>
+      {f.checkinOverdue && (
+        <div className="overdue-banner">⚠️ Check-in cerrado — deadline {f.checkinDeadline}</div>
+      )}
+      {f.note && <div className="flight-note">📌 {f.note}</div>}
+      <div className="flight-card">
+        <div className="flight-head">
+          <div className="airline">
+            <div className={"airline-logo"+(isEJ?" easyjet-logo":"")}>{f.airlineCode}</div>
+            <div>
+              <div style={{color:"var(--ink)",fontWeight:600,fontSize:13}}>{f.airline} {f.number&&f.number!=="—"?"· "+f.number:""}</div>
+              <div>{fmtDate(f.dateISO)}</div>
+            </div>
+          </div>
+          <StatusBadge status={f.status}/>
+        </div>
+
+        <div className="route">
+          <div>
+            <div className="iata">{f.from}</div>
+            <div className="iata-city">{f.fromCity}</div>
+            {pending?null:<EditableVal value={fields.depart} placeholder="HH:MM" onChange={v=>upd("depart",v)}/>}
+          </div>
+          <FlightRoute/>
+          <div style={{textAlign:"right"}}>
+            <div className="iata">{f.to}</div>
+            <div className="iata-city">{f.toCity}</div>
+            {pending?null:<EditableVal value={fields.arrive} placeholder="HH:MM" onChange={v=>upd("arrive",v)}/>}
+          </div>
+        </div>
+
+        {!pending && (
+          <div className="flight-meta">
+            {[["Terminal",fields.terminal,"terminal"],["Gate",fields.gate,"gate"],["Seat",fields.seat,"seat"],["Boarding",fields.depart,"depart"]].map(([l,v,k])=>(
+              <div className="meta-cell" key={l}>
+                <div className="lbl">{l}</div>
+                <EditableVal value={k==="depart"?fields.depart:v} placeholder="—" onChange={val=>upd(k,val)}/>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="flight-foot">
+          <span className="ref-pill">
+            <span style={{color:"var(--ink-3)",fontSize:10,letterSpacing:"0.16em"}}>REF</span>
+            <span>{f.ref}</span>
+            {f.ref!=="—"&&<button onClick={()=>copyRef(f.ref)}><Icon name="copy" size={12}/></button>}
+          </span>
+          {!pending&&<span style={{fontSize:12,color:"var(--ink-3)"}}><EditableVal value={fields.luggage} placeholder="Equipaje" onChange={v=>upd("luggage",v)}/></span>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ HOTELS */
+function HotelsScreen({ trip, onAdd }) {
+  return (
+    <div className="screen">
+      <div className="screen-head">
+        <div className="screen-eyebrow">{trip.hotels.length} alojamientos · {trip.hotels.filter(h=>h.status==="Booked").length} confirmados</div>
+        <div className="screen-title">Hotels</div>
+      </div>
+      <div style={{display:"grid",gap:16}}>
+        {trip.hotels.map((h,i)=><HotelCard key={h.id} h={h} idx={i}/>)}
+        <button className="btn-add" onClick={onAdd}><Icon name="plus" size={18}/> Añadir hotel</button>
+      </div>
+    </div>
+  );
+}
+
+function HotelCard({ h, idx }) {
+  const pending = h.status==="Pending";
+  return (
+    <div className={"card hotel-card"+(pending?" is-pending":"")} style={{animationDelay:idx*60+"ms"}}>
+      <div className="hotel-photo-wrap">
+        <img className="hotel-photo" src={h.photo||`https://picsum.photos/seed/${h.id}/800/450`} alt={h.city} loading="lazy"/>
+        <div className="overlay"></div>
+        <div className="city-stamp">{h.city}</div>
+        <div className="badge-pos"><StatusBadge status={h.status}/></div>
+      </div>
+      <div className="hotel-body">
+        <div className="hotel-name">{h.name}</div>
+        <div className="hotel-sub">{h.neighborhood} · {h.distance}</div>
+
+        <div className="hotel-stats">
+          <span className="score-box">{h.score}</span>
+          <span className="score-meta"><strong>{h.scoreLabel}</strong> · {h.reviews} reviews</span>
+          {h.collectNights && <span className="collect-badge">⭐ Collect nights</span>}
+        </div>
+
+        {h.priceOriginal && (
+          <div className="price-row">
+            <span className="price-original">{h.priceOriginal}</span>
+            <span className="price-new">{h.price}</span>
+            <span className="price-note">{h.priceNote}</span>
+          </div>
+        )}
+
+        <div className="hotel-dates">
+          <div>
+            <div className="lbl">Check-in</div>
+            <div className="val">{fmtDate(h.checkInISO)}</div>
+            <div style={{fontSize:11,color:"var(--ink-3)",marginTop:2}}>{fmtTime(h.checkInISO)}</div>
+          </div>
+          <div className="arrow"><Icon name="arrowR" size={16}/></div>
+          <div style={{textAlign:"right"}}>
+            <div className="lbl">Check-out</div>
+            <div className="val">{fmtDate(h.checkOutISO)}</div>
+            <div style={{fontSize:11,color:"var(--ink-3)",marginTop:2}}>{fmtTime(h.checkOutISO)}</div>
+          </div>
+        </div>
+
+        <div className="hotel-row"><span className="k">Noches</span><span className="v">{h.nights}</span></div>
+        <div className="hotel-row"><span className="k">Reservado por</span><span className="v">{h.bookedBy}</span></div>
+        {!h.priceOriginal&&<div className="hotel-row"><span className="k">Precio</span><span className="v">{h.price}</span></div>}
+        <div className="hotel-row"><span className="k">Dirección</span><span className="v" style={{maxWidth:"60%",textAlign:"right",fontSize:11}}>{h.address}</span></div>
+
+        {h.notes&&<div style={{marginTop:12,padding:"10px 12px",background:"rgba(255,255,255,0.03)",borderRadius:10,fontSize:12,color:"var(--ink-2)",lineHeight:1.5}}>{h.notes}</div>}
+
+        {h.confirmBy && (
+          <div className="pending-nudge">
+            <Icon name="info" size={14}/> ⚠️ Confirmar antes del {h.confirmBy}
+          </div>
+        )}
+
+        <div style={{display:"flex",gap:10,marginTop:14}}>
+          <button className="btn btn-ghost" style={{flex:1}} onClick={()=>window.open("https://maps.apple.com/?q="+encodeURIComponent(h.address),"_blank")}>
+            <Icon name="pin" size={16}/> Maps
+          </button>
+          {pending
+            ? <button className="btn btn-primary" style={{flex:1}} onClick={()=>window.open("https://www.booking.com/searchresults.html?ss="+encodeURIComponent(h.name),"_blank")}>
+                Reserva ahora
+              </button>
+            : <button className="btn btn-ghost" style={{flex:1}}>Ver reserva</button>
+          }
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ PLACES */
+function PlacesScreen({ trip, onAdd, onToggleVisited, onRate }) {
+  const [sub, setSub] = useState("wish");
+  const [activeTag, setActiveTag] = useState(null);
+  const tags = ["sunset","food","architecture","couple","landscape","urban"];
+  const filtered = activeTag ? trip.wishlist.filter(w=>w.tags.includes(activeTag)) : trip.wishlist;
+
+  return (
+    <div className="screen">
+      <div className="screen-head">
+        <div className="screen-eyebrow">Inspiración & wishlist</div>
+        <div className="screen-title">Places</div>
+        <div className="screen-sub">Guarda spots, ideas de fotos, planea tus shots.</div>
+      </div>
+
+      <div className="subtabs">
+        <button className={"subtab"+(sub==="wish"?" active":"")} onClick={()=>setSub("wish")}>Wishlist</button>
+        <button className={"subtab"+(sub==="mood"?" active":"")} onClick={()=>setSub("mood")}>Mood Board</button>
+      </div>
+
+      <div className="tag-row">
+        <button className={"tag"+(activeTag===null?" active":"")} onClick={()=>setActiveTag(null)}>Todos</button>
+        {tags.map(t=>(
+          <button key={t} className={"tag"+(activeTag===t?" active":"")} onClick={()=>setActiveTag(activeTag===t?null:t)}>#{t}</button>
+        ))}
+      </div>
+
+      {sub==="wish" ? (
+        <div>
+          {filtered.map(w=>(
+            <div className="wish-card" key={w.id}>
+              <img className="wish-thumb"
+                src={w.photo||`https://picsum.photos/seed/${w.id}/200/200`}
+                alt={w.name} loading="lazy"/>
+              <div className="wish-body">
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8}}>
+                  <div>
+                    <div className="wish-city">{w.city}</div>
+                    <div className="wish-name">{w.name}</div>
+                    <div className="wish-cat">{w.category}</div>
+                  </div>
+                  <button className="icon-btn" style={{width:30,height:30,minHeight:30}} onClick={()=>onToggleVisited(w.id)}>
+                    <Icon name={w.visited?"check":"heart"} size={14}/>
+                  </button>
+                </div>
+                <div className="wish-photo-note">📸 {w.idea}</div>
+                <div style={{display:"flex",justifyContent:"space-between",marginTop:8,fontSize:11,color:"var(--ink-4)"}}>
+                  <span>{w.hours}</span><span>{w.price}</span>
+                </div>
+                {w.visited&&<div style={{marginTop:6}}><Stars value={w.rating} onChange={n=>onRate(w.id,n)}/></div>}
+              </div>
+            </div>
+          ))}
+          <button className="btn-add" onClick={()=>onAdd("wish")}><Icon name="plus" size={18}/> Añadir lugar</button>
+        </div>
+      ) : (
+        <div>
+          <div className="masonry">
+            {trip.wishlist.map((w,i)=>(
+              <div className="mood" key={w.id}>
+                <img src={w.photo||`https://picsum.photos/seed/${w.id}/400/${[400,520,460,580,500][i%5]}`} alt={w.name} loading="lazy"/>
+                <div className="mood-cap">
+                  <div className="nm">{w.name}</div>
+                  <div className="dx">{w.idea}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button className="btn-add" style={{marginTop:12}} onClick={()=>onAdd("mood")}><Icon name="image" size={18}/> Añadir foto</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================ NOTES */
+function NotesScreen({ trip, onTask }) {
+  const eurTotal = trip.notes.filter(n=>n.currency==="EUR").reduce((a,n)=>a+(n.amount||0),0);
+  const gbpTotal = trip.notes.filter(n=>n.currency==="GBP").reduce((a,n)=>a+(n.amount||0),0);
+  const noteIcon = { expense:"💸", reminder:"📌", diary:"✍️", pending:"⚠️" };
+  return (
+    <div className="screen">
+      <div className="screen-head">
+        <div className="screen-eyebrow">Diario · gastos · pendientes</div>
+        <div className="screen-title">Notes</div>
+      </div>
+      <div className="expense-bar">
+        <div className="expense-cell"><div className="lbl">Gastado · EUR</div><div className="val">€{eurTotal.toFixed(2)}</div></div>
+        <div className="expense-cell"><div className="lbl">Gastado · GBP</div><div className="val">£{gbpTotal.toFixed(2)}</div></div>
+      </div>
+      <div className="section-title">Checklist pendiente</div>
+      <div>
+        {trip.tasks.map(t=>(
+          <div key={t.id}
+            className={"check-item"+(t.done?" done":"")+(t.overdue?" overdue":"")+(t.urgent?" urgent":"")}
+            onClick={()=>onTask(t.id)}>
+            <div className="checkbox">{t.done&&<Icon name="check" size={12} stroke={3}/>}</div>
+            <div className="check-txt">{t.text}</div>
+            <div className="check-due">{t.overdue?"VENCIDO":t.due}</div>
+          </div>
+        ))}
+      </div>
+      <div className="section-title">Recientes</div>
+      <div>
+        {trip.notes.slice().reverse().map(n=>(
+          <div className="note-card" key={n.id}>
+            <div className="note-icon">{noteIcon[n.kind]}</div>
+            <div>
+              <div className="note-title">{n.title}</div>
+              <div className="note-body">{n.body}</div>
+              {n.amount&&<div style={{marginTop:6,fontFamily:"var(--mono)",fontSize:12,color:"var(--amber)"}}>{n.currency==="EUR"?"€":"£"}{n.amount.toFixed(2)}</div>}
+            </div>
+            <div className="note-time">
+              {new Date(n.ts).toLocaleDateString("es-ES",{day:"2-digit",month:"short"})}<br/>
+              {new Date(n.ts).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ DOCS DRAWER */
+function DocsDrawer({ docs, onClose, copyRef }) {
+  const [qrFull, setQrFull] = useState(null);
+  return (
+    <>
+      <div className="scrim" onClick={onClose}></div>
+      <aside className="docs-drawer">
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}>
+          <div>
+            <div className="screen-eyebrow">{docs.length} archivos</div>
+            <div style={{fontFamily:"var(--serif)",fontSize:28,marginTop:4}}>Documents</div>
+          </div>
+          <button className="icon-btn" onClick={onClose}><Icon name="x" size={18}/></button>
+        </div>
+        <div>
+          {docs.map(d=><DocCard key={d.id} d={d} copyRef={copyRef} onExpand={()=>setQrFull(d)}/>)}
+          <button className="btn-add"><Icon name="plus" size={18}/> Añadir documento</button>
+        </div>
+      </aside>
+      {qrFull&&(
+        <div className="qr-fullscreen" onClick={()=>setQrFull(null)}>
+          <div className="qr-fullscreen-inner">
+            <div className="qr-fullscreen-label">{qrFull.name}</div>
+            <QrBlock ref_={qrFull.ref} size={220}/>
+            <div style={{fontFamily:"var(--mono)",fontSize:18,color:"#111",letterSpacing:"0.1em"}}>{qrFull.ref}</div>
+            <div style={{fontSize:12,color:"#666"}}>Toca para cerrar</div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function QrBlock({ ref_, size=110 }) {
+  const el = useRef(null);
+  useEffect(()=>{
+    if(!el.current||!window.QRCode) return;
+    el.current.innerHTML="";
+    if(ref_&&ref_!=="—"&&ref_!=="") {
+      new window.QRCode(el.current,{text:ref_,width:size,height:size,colorDark:"#0B1E3D",colorLight:"#ffffff",correctLevel:2});
+    }
+  },[ref_,size]);
+  if(!ref_||ref_==="—"||ref_==="") return <div style={{width:size,height:size,display:"grid",placeItems:"center",color:"#aaa",fontSize:11}}>Sin ref</div>;
+  return <div ref={el}></div>;
+}
+
+function DocCard({ d, copyRef, onExpand }) {
+  return (
+    <div className="doc-card">
+      <div className="doc-head">
+        <div>
+          <div className="doc-type">{d.type}</div>
+          <div className="doc-name">{d.name}</div>
+        </div>
+        {d.ref&&d.ref!=="—"&&d.ref!==""&&(
+          <button className="icon-btn" style={{width:32,height:32,minHeight:32}} onClick={()=>copyRef(d.ref)}>
+            <Icon name="copy" size={14}/>
+          </button>
+        )}
+      </div>
+      <div className="doc-ref">REF · {d.ref||"—"}</div>
+      {d.expiry&&<div style={{fontSize:11,color:"var(--ink-4)",marginTop:4}}>Válido hasta {fmtDate(d.expiry)}</div>}
+      {d.ref&&d.ref!=="—"&&d.ref!==""&&(
+        <div style={{marginTop:10}}>
+          <div className="qr-wrap" onClick={onExpand} title="Tap para ver en grande">
+            <QrBlock ref_={d.ref} size={100}/>
+          </div>
+          <div style={{fontSize:10,color:"var(--ink-4)",marginTop:4}}>Toca para ampliar</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================ SHEETS */
+function FlightSheet({ onSave, onClose }) {
+  const [d, setD] = useState({ airline:"",number:"",from:"",to:"",fromCity:"",toCity:"",dateISO:"",depart:"",arrive:"",terminal:"",gate:"",seat:"",luggage:"",ref:"" });
+  const bind = k=>({ value:d[k], onChange:e=>setD({...d,[k]:e.target.value}) });
+  return (
+    <Sheet title="Añadir vuelo" onClose={onClose}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+        <div className="field"><label>Aerolínea</label><input placeholder="easyJet" {...bind("airline")}/></div>
+        <div className="field"><label>Nº vuelo</label><input placeholder="EZY 1234" {...bind("number")}/></div>
+        <div className="field"><label>Origen (IATA)</label><input placeholder="BFS" {...bind("from")}/></div>
+        <div className="field"><label>Destino (IATA)</label><input placeholder="CDG" {...bind("to")}/></div>
+        <div className="field"><label>Ciudad origen</label><input placeholder="Belfast" {...bind("fromCity")}/></div>
+        <div className="field"><label>Ciudad destino</label><input placeholder="Paris CDG" {...bind("toCity")}/></div>
+        <div className="field"><label>Fecha</label><input type="date" {...bind("dateISO")}/></div>
+        <div className="field"><label>Ref reserva</label><input placeholder="ABCDEF" {...bind("ref")}/></div>
+      </div>
+      <button className="btn btn-primary" style={{width:"100%",marginTop:6}} onClick={()=>onSave(d)}>Guardar vuelo</button>
+    </Sheet>
+  );
+}
+
+function HotelSheet({ onSave, onClose }) {
+  const [d, setD] = useState({ name:"",city:"",neighborhood:"",distance:"",checkInISO:"",checkOutISO:"",bookedBy:"",price:"",address:"",notes:"" });
+  const bind = k=>({ value:d[k], onChange:e=>setD({...d,[k]:e.target.value}) });
+  return (
+    <Sheet title="Añadir hotel" onClose={onClose}>
+      <div className="field"><label>Nombre del hotel</label><input {...bind("name")}/></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+        <div className="field"><label>Ciudad</label><input {...bind("city")}/></div>
+        <div className="field"><label>Reservado por</label><input {...bind("bookedBy")}/></div>
+        <div className="field"><label>Check-in</label><input type="datetime-local" {...bind("checkInISO")}/></div>
+        <div className="field"><label>Check-out</label><input type="datetime-local" {...bind("checkOutISO")}/></div>
+        <div className="field"><label>Barrio</label><input {...bind("neighborhood")}/></div>
+        <div className="field"><label>Precio</label><input placeholder="£120 / noche" {...bind("price")}/></div>
+      </div>
+      <div className="field"><label>Dirección</label><input {...bind("address")}/></div>
+      <div className="field"><label>Notas</label><textarea {...bind("notes")}/></div>
+      <button className="btn btn-primary" style={{width:"100%"}} onClick={()=>onSave(d)}>Guardar hotel</button>
+    </Sheet>
+  );
+}
+
+function WishSheet({ onSave, onClose }) {
+  const [d, setD] = useState({ name:"",city:"",category:"",idea:"",address:"",hours:"",price:"",tags:"" });
+  const bind = k=>({ value:d[k], onChange:e=>setD({...d,[k]:e.target.value}) });
+  return (
+    <Sheet title="Añadir lugar" onClose={onClose}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+        <div className="field"><label>Nombre</label><input {...bind("name")}/></div>
+        <div className="field"><label>Ciudad</label><input {...bind("city")}/></div>
+        <div className="field"><label>Categoría</label><input placeholder="restaurante / mirador / museo" {...bind("category")}/></div>
+        <div className="field"><label>Tags</label><input placeholder="sunset, food, urban" {...bind("tags")}/></div>
+      </div>
+      <div className="field"><label>Idea de foto</label><textarea placeholder="gran angular, golden hour, persona en primer plano..." {...bind("idea")}/></div>
+      <button className="btn btn-primary" style={{width:"100%"}} onClick={()=>onSave(d)}>Guardar lugar</button>
+    </Sheet>
+  );
+}
+
+function NoteSheet({ onSave, onClose }) {
+  const [d, setD] = useState({ kind:"diary", title:"", body:"", amount:"", currency:"EUR" });
+  const bind = k=>({ value:d[k], onChange:e=>setD({...d,[k]:e.target.value}) });
+  return (
+    <Sheet title="Nota rápida" onClose={onClose}>
+      <div className="field">
+        <label>Tipo</label>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>
+          {[["diary","✍️ Diario"],["expense","💸 Gasto"],["reminder","📌 Recordatorio"],["pending","⚠️ Pendiente"]].map(([k,l])=>(
+            <button key={k} className="tag" style={{padding:"10px 6px",background:d.kind===k?"var(--amber)":"",color:d.kind===k?"#1A1306":"",borderColor:d.kind===k?"var(--amber)":""}} onClick={()=>setD({...d,kind:k})}>{l}</button>
+          ))}
+        </div>
+      </div>
+      <div className="field"><label>Título</label><input placeholder="Croissants Saint-Germain" {...bind("title")}/></div>
+      <div className="field"><label>Nota</label><textarea {...bind("body")}/></div>
+      {d.kind==="expense"&&(
+        <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:10}}>
+          <div className="field"><label>Cantidad</label><input type="number" step="0.01" {...bind("amount")}/></div>
+          <div className="field"><label>Moneda</label><select {...bind("currency")}><option>EUR</option><option>GBP</option></select></div>
+        </div>
+      )}
+      <button className="btn btn-primary" style={{width:"100%"}} onClick={()=>onSave({...d,amount:d.amount?parseFloat(d.amount):null})}>Guardar nota</button>
+    </Sheet>
+  );
+}
+
+/* ============================================================ APP */
+const TABS = [
+  { id:"home",    label:"Home",    icon:"home"  },
+  { id:"flights", label:"Flights", icon:"plane" },
+  { id:"hotels",  label:"Hotels",  icon:"hotel" },
+  { id:"places",  label:"Places",  icon:"map"   },
+  { id:"notes",   label:"Notes",   icon:"note"  },
+];
+
+function App() {
+  const [theme, setTheme] = useState("dark");
+  const [tab, setTab] = useState("home");
+  const [prevIdx, setPrevIdx] = useState(0);
+  const [trip, setTrip] = useState(()=>JSON.parse(JSON.stringify(window.TRIP)));
+  const [sheet, setSheet] = useState(null);
+  const [docsOpen, setDocsOpen] = useState(false);
+
+  useEffect(()=>{ document.documentElement.setAttribute("data-theme",theme); },[theme]);
+
+  const goTab = id => {
+    const cur = TABS.findIndex(t=>t.id===tab);
+    setPrevIdx(cur); setTab(id);
+  };
+  const tabIdx = TABS.findIndex(t=>t.id===tab);
+  const dir = tabIdx>prevIdx?"right":tabIdx<prevIdx?"left":"none";
+
+  const copyRef = val => {
+    if(navigator.clipboard) navigator.clipboard.writeText(val);
+    makeToast("Copiado: "+val);
+  };
+
+  const toggleTask = id => setTrip(t=>({...t,tasks:t.tasks.map(x=>x.id===id?{...x,done:!x.done}:x)}));
+  const toggleVisited = id => setTrip(t=>({...t,wishlist:t.wishlist.map(w=>w.id===id?{...w,visited:!w.visited}:w)}));
+  const rateSpot = (id,n) => setTrip(t=>({...t,wishlist:t.wishlist.map(w=>w.id===id?{...w,rating:n}:w)}));
+  const updateFlight = (id,fields) => setTrip(t=>({...t,flights:t.flights.map(f=>f.id===id?{...f,...fields}:f)}));
+
+  const addFlight = data => { setTrip(t=>({...t,flights:[...t.flights,{id:"f"+Date.now(),...data,status:"Pending",airlineCode:data.airline.slice(0,3).toUpperCase()}]})); setSheet(null); makeToast("Vuelo añadido"); };
+  const addHotel = data => { setTrip(t=>({...t,hotels:[...t.hotels,{id:"h"+Date.now(),...data,status:"Pending",score:"—",reviews:"—",scoreLabel:"New",nights:1,photo:null}]})); setSheet(null); makeToast("Hotel añadido"); };
+  const addWish = data => { setTrip(t=>({...t,wishlist:[...t.wishlist,{id:"w"+Date.now(),...data,tags:data.tags?data.tags.split(",").map(s=>s.trim()):[],visited:false,rating:0,photo:null}]})); setSheet(null); makeToast("Lugar añadido"); };
+  const addNote = data => { setTrip(t=>({...t,notes:[...t.notes,{id:"n"+Date.now(),...data,ts:new Date().toISOString()}]})); setSheet(null); makeToast("Nota guardada"); };
+
+  return (
+    <div className="app">
+      <ShaderAnimation />
+      <LiquidGlassFilter />
+
+      <nav className="tabbar">
+        {TABS.map(t=>(
+          <button key={t.id} className={"tab"+(tab===t.id?" active":"")} onClick={()=>goTab(t.id)}>
+            <Icon name={t.icon} size={22}/>
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div className="main">
+        <header className="topbar">
+          <div className="brand">
+            <BrandMark size={30}/>
+            <div><div className="brand-name">Viaje</div><div className="brand-sub">My Trips</div></div>
+          </div>
+          <div className="topbar-actions">
+            <button className="icon-btn" title="Documentos" onClick={()=>setDocsOpen(true)}><Icon name="paperclip" size={18}/></button>
+            <button className="icon-btn" title="Tema" onClick={()=>setTheme(theme==="dark"?"light":"dark")}><Icon name={theme==="dark"?"sun":"moon"} size={18}/></button>
+          </div>
+        </header>
+
+        <div key={tab} className={"screen-wrap dir-"+dir}>
+          {tab==="home"    && <HomeScreen trip={trip} goTab={goTab}/>}
+          {tab==="flights" && <FlightsScreen trip={trip} onAdd={()=>setSheet("flight")} copyRef={copyRef} onUpdateFlight={updateFlight}/>}
+          {tab==="hotels"  && <HotelsScreen trip={trip} onAdd={()=>setSheet("hotel")}/>}
+          {tab==="places"  && <PlacesScreen trip={trip} onAdd={kind=>setSheet(kind==="mood"?"mood":"wish")} onToggleVisited={toggleVisited} onRate={rateSpot}/>}
+          {tab==="notes"   && <NotesScreen trip={trip} onTask={toggleTask}/>}
+        </div>
+      </div>
+
+      {tab==="notes"&&(
+        <button className="fab" onClick={()=>setSheet("note")} aria-label="Nota rápida">
+          <Icon name="plus" size={24} stroke={2.4}/>
+        </button>
+      )}
+
+      {sheet==="flight" && <FlightSheet onSave={addFlight} onClose={()=>setSheet(null)}/>}
+      {sheet==="hotel"  && <HotelSheet  onSave={addHotel}  onClose={()=>setSheet(null)}/>}
+      {sheet==="wish"   && <WishSheet   onSave={addWish}   onClose={()=>setSheet(null)}/>}
+      {sheet==="note"   && <NoteSheet   onSave={addNote}   onClose={()=>setSheet(null)}/>}
+
+      {docsOpen && <DocsDrawer docs={trip.documents} onClose={()=>setDocsOpen(false)} copyRef={copyRef}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
